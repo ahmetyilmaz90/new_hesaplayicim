@@ -1,0 +1,201 @@
+.static-page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+  color: var(--text, #e8e8ec);
+}
+
+.static-page__title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.static-page__updated {
+  font-size: 0.85rem;
+  color: var(--muted, #8a8a94);
+  margin-bottom: 40px;
+}
+
+.static-page__section {
+  margin-bottom: 32px;
+}
+
+.static-page__section h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--accent, #ff5c35);
+}
+
+.static-page__section p,
+.static-page__section li {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text, #e8e8ec);
+  opacity: 0.9;
+}
+
+.static-page__section ul {
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+.static-page__contact-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border, #2a2a32);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.static-page__contact-box a {
+  color: var(--accent, #ff5c35);
+  text-decoration: none;
+}
+
+.how-to-intro {
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.how-to-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.how-to-step {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.how-to-step-number {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.how-to-step-content h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.how-to-image-group {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.how-to-image-group--multi {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.how-to-image-btn {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+  width: 100%;
+}
+
+.how-to-image {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.how-to-image-btn:hover .how-to-image {
+  border-color: var(--accent);
+  opacity: 0.9;
+}
+
+.how-to-image-group--multi .how-to-image-btn {
+  width: calc(50% - 0.375rem);
+  max-width: 400px;
+}
+
+.how-to-image-group--multi .how-to-image {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .how-to-image-group--multi .how-to-image-btn {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ===== Lightbox (görsel büyütme) ===== */
+.how-to-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 1000;
+  cursor: zoom-out;
+}
+
+.how-to-lightbox-image {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+
+.how-to-lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  background: var(--card);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.how-to-lightbox-close:hover {
+  border-color: var(--accent);
+}
+
+.how-to-cta {
+  margin-top: 3rem;
+  text-align: center;
+  padding: 2rem;
+  background: var(--card);
+  border-radius: 12px;
+}
+
+.how-to-cta-button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}

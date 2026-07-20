@@ -1,0 +1,20 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8c5a"/>
+      <stop offset="100%" stop-color="#ff5c35"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background badge -->
+  <rect x="0" y="0" width="256" height="256" rx="64" fill="url(#bgGrad)"/>
+
+  <!-- H mark, doubling as eyes/brow -->
+  <rect x="70" y="58" width="26" height="60" rx="13" fill="#0a0a0f"/>
+  <rect x="160" y="58" width="26" height="60" rx="13" fill="#0a0a0f"/>
+  <rect x="70" y="76" width="116" height="26" rx="13" fill="#0a0a0f"/>
+
+  <!-- Smile -->
+  <path d="M 76 156 C 76 178 98 194 128 194 C 158 194 180 178 180 156"
+        fill="none" stroke="#0a0a0f" stroke-width="22" stroke-linecap="round"/>
+</svg>

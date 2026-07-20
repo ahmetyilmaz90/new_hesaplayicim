@@ -1,0 +1,320 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 3rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  z-index: 100;
+  gap: 1rem;
+}
+
+.navbar__logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.navbar__logo-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  flex: 1;
+  justify-content: center;
+}
+
+.navbar__link {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.navbar__link:hover,
+.navbar__link.active {
+  color: var(--text);
+}
+
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.navbar__theme-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.navbar__theme-btn:hover {
+  border-color: var(--muted);
+}
+
+.navbar__logout {
+  padding: 0.45rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.navbar__logout:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.navbar__auth {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar__login {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.navbar__login:hover {
+  color: var(--text);
+}
+
+.navbar__register {
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.navbar__register:hover {
+  opacity: 0.85;
+}
+
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar__username {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.9rem;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Hamburger butonu (varsayılan: gizli, sadece mobilde görünür) ===== */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: border-color 0.2s ease;
+}
+
+.navbar__hamburger:hover,
+.navbar__hamburger.is-open {
+  border-color: var(--accent);
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.navbar__hamburger.is-open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.navbar__hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar__hamburger.is-open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ===== Navbar'ın hemen altına açılan dropdown (varsayılan: gizli) ===== */
+.navbar__dropdown {
+  display: none;
+}
+
+/* ============================================= */
+/* Tablet / Mobil breakpoint                      */
+/* ============================================= */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 1rem 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  /* Masaüstü link listesi ve auth alanını gizle */
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__auth--desktop,
+  .navbar__user--desktop {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  /* Dropdown: navbar'ın kendi akışının içinde, tam genişlikte açılır.
+     Yana kayma / taşma yapmaz; sadece dikeyde büyüyüp küçülür. */
+  .navbar__dropdown {
+    display: block;
+    width: 100%;
+    order: 1; /* navbar flex akışında en sona, tam genişlikte gelsin */
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.2s ease;
+  }
+
+  .navbar__dropdown.is-open {
+    max-height: calc(100vh - 76px); /* navbar'ın kendi yüksekliğini viewport'tan düş */
+    overflow-y: auto;
+    opacity: 1;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .navbar__dropdown-links {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: 0.25rem;
+  }
+
+  .navbar__dropdown-link {
+    display: block;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 0.75rem 0.5rem;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .navbar__dropdown-link:hover,
+  .navbar__dropdown-link:active {
+    background: var(--border);
+    color: var(--text);
+  }
+
+  .navbar__dropdown-link.active {
+    color: var(--accent);
+    background: rgba(255, 107, 53, 0.1);
+    font-weight: 600;
+  }
+
+  .navbar__dropdown-auth {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .navbar__dropdown-auth .navbar__username {
+    max-width: none;
+    padding: 0 0.5rem;
+  }
+
+  .navbar__dropdown-auth .navbar__login,
+  .navbar__dropdown-auth .navbar__register,
+  .navbar__dropdown-auth .navbar__logout {
+    text-align: center;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+
+  .navbar__dropdown-auth .navbar__login {
+    border: 1px solid var(--border2);
+  }
+}
+
+/* ============================================= */
+/* Küçük telefonlar                               */
+/* ============================================= */
+@media (max-width: 400px) {
+  .navbar {
+    padding: 0.85rem 1rem;
+  }
+
+  .navbar__logo {
+    font-size: 1.05rem;
+  }
+}

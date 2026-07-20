@@ -1,0 +1,96 @@
+.mycalc-guest {
+  max-width: 480px;
+  margin: 6rem auto;
+  text-align: center;
+  padding: 2rem;
+}
+
+.mycalc-guest h2 {
+  font-size: 1.4rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.mycalc-guest p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.mycalc-login-btn,
+.mycalc-create-btn {
+  padding: 0.7rem 1.5rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mycalc-login-btn:hover,
+.mycalc-create-btn:hover {
+  background: var(--accent2);
+}
+
+.mycalc-create-btn {
+  margin-top: 1rem;
+}
+
+.mycalc-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.mycalc-delete-btn {
+  padding: 0.35rem 0.8rem;
+  background: transparent;
+  border: 1px solid rgba(231,76,60,0.3);
+  border-radius: 7px;
+  color: #e74c3c;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mycalc-delete-btn:hover {
+  background: rgba(231,76,60,0.08);
+}
+
+.mycalc-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mycalc-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.mycalc-tab {
+  padding: 0.55rem 1.1rem;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.mycalc-tab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mycalc-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}

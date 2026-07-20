@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /giris
+Disallow: /kayit
+Disallow: /olustur
+Disallow: /hesaplayicilarim
+
+Sitemap: https://hesaplayicim.com/sitemap.xml
