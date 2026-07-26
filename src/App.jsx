@@ -19,10 +19,13 @@ import KullaniciSozlesmesi from './pages/KullaniciSozlesmesi'
 import CerezPolitikasi from './pages/CerezPolitikasi'
 import HowToCreate from './pages/HowToCreate'
 import './index.css'
+import useAnalytics from './hooks/useAnalytics'
 
-export default function App() {
+function AppRoutes() {
+  useAnalytics()
+
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Navbar />
       <main>
@@ -52,6 +55,14 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

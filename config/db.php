@@ -1,8 +1,8 @@
 <?php
 $host = 'localhost';
-$dbname = 'hesaplayicim';
-$user = 'root';
-$pass = 'develOperAA_123';
+$dbname = 'icsesler_hesaplayicim';
+$user = 'icsesler_root';
+$pass = 'Aaazzz_123';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $user, $pass, [
