@@ -3,19 +3,6 @@ import { useState, useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import './home.css'
 
-
-
-const categories = [
-  { icon: '/matematik-icon.svg', name: 'Matematik', slug: 'matematik' },
-  { icon: '/istatistik-icon.svg', name: 'İstatistik', slug: 'istatistik' },
-  { icon: '/saglik-icon.svg', name: 'Sağlık', slug: 'saglik' },
-  { icon: '/finans-icon.svg', name: 'Ticaret', slug: 'ticaret' },
-  { icon: '/geometri-icon.svg', name: 'Geometri', slug: 'geometri' },
-  { icon: '/fizik-icon.svg', name: 'Fizik', slug: 'fizik' },
-  { icon: '/zaman-icon.svg', name: 'Zaman', slug: 'zaman' },
-  { icon: '/ozel-icon.svg', name: 'Özel', slug: 'ozel' },
-]
-
 export default function Home() {
   const [search, setSearch] = useState('')
   const [totalCount, setTotalCount] = useState(null)
@@ -86,50 +73,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3 MAIN CARDS */}
-      <div className="home__main-cards">
-        <Link to="/kesfet" className="home__main-card c1">
-          <div className="home__card-num">01</div>
-          <div className="home__card-icon">🧭</div>
-          <div className="home__card-arrow">→</div>
-          <h2>Hesaplayıcıları Keşfet</h2>
-          <p>Topluluktan yüzlerce hazır hesaplayıcıya göz at ve hemen kullan.</p>
-        </Link>
-
-        <Link to="/olustur" className="home__main-card c2">
-          <div className="home__card-num">02</div>
-          <div className="home__card-icon">✦</div>
-          <div className="home__card-arrow">→</div>
-          <h2>Hesaplayıcı Oluştur</h2>
-          <p>Kendi ihtiyacın olan hesaplayıcını oluştur! İstersen sana özel olsun, istersen herkes kullansın.</p>
-        </Link>
-
-        <Link to="/hesaplayicilarim" className="home__main-card c3">
-          <div className="home__card-num">03</div>
-          <div className="home__card-icon">📌</div>
-          <div className="home__card-arrow">→</div>
-          <h2>Hesaplayıcıların</h2>
-          <p>Oluşturduğun ve kaydettiğin araçlar hep burada, tek tıkla ulaş.</p>
-        </Link>
-      </div>
-
-      {/* CATEGORIES */}
-      <div className="home__section">
-        <div className="home__section-label">Kategoriler</div>
-        <div className="home__section-title">Her Konuda<br />Hesaplama Aracı</div>
-        <div className="home__cat-grid">
-          {categories.map(cat => (
-            <Link
-              key={cat.slug}
-              to={`/kesfet?kategori=${encodeURIComponent(cat.name)}`}
-              className="home__cat-card"
-            >
-              <img className="home__cat-icon" src={cat.icon} alt={cat.slug} />
-              <div className="home__cat-name">{cat.name}</div>
-            </Link>
-          ))}
-        </div>
-      </div>
+      {/* EXPLORE */}
 
       {/* CTA */}
       <div className="home__cta">

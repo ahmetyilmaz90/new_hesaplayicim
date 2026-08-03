@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useAuth } from '../context/useAuth'
 import './navbar.css'
 
@@ -15,6 +15,64 @@ export default function Navbar() {
   useEffect(() => {
     document.documentElement.classList.toggle('light', theme === 'light')
     localStorage.setItem('theme', theme)
+  }, [theme])
+
+  const toggleTheme = useCallback((e) => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    const btn = e.currentTarget
+    const rect = btn.getBoundingClientRect()
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    )
+    const glow = next === 'light' ? '#d43d17' : '#ff5c35'
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    btn.classList.remove('spin')
+    void btn.offsetWidth
+    if (!reduced) btn.classList.add('spin')
+
+    if (!document.startViewTransition || reduced) {
+      setTheme(next)
+      return
+    }
+
+    const transition = document.startViewTransition(() => {
+      setTheme(next)
+    })
+
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 900,
+          easing: 'cubic-bezier(.65,0,.35,1)',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      )
+
+      document.documentElement.animate(
+        {
+          filter: [
+            'drop-shadow(0 0 0px transparent)',
+            `drop-shadow(0 0 55px ${glow})`,
+            'drop-shadow(0 0 0px transparent)',
+          ],
+        },
+        {
+          duration: 900,
+          easing: 'ease-out',
+          pseudoElement: '::view-transition-new(root)',
+        }
+      )
+    })
   }, [theme])
 
   // Route değiştiğinde mobil menüyü otomatik kapat.
@@ -46,7 +104,6 @@ export default function Navbar() {
     }
   }, [menuOpen])
 
-  const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark')
   const toggleMenu = () => setMenuOpen(o => !o)
 
   async function handleLogout() {
