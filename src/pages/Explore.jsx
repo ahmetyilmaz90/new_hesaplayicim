@@ -57,6 +57,7 @@ export default function Explore() {
           name="description"
           content="Topluluk tarafından oluşturulan yüzlerce hesaplayıcıyı keşfet. Matematik, istatistik, sağlık, finans ve daha fazlası için ücretsiz araçlar."
         />
+        <link rel="canonical" href="https://hesaplayicim.com/kesfet" />
       </Helmet>
 
       <div className="explore-header">

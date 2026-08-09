@@ -37,6 +37,7 @@ export default function Home() {
           name="description"
           content="Matematik, istatistik, sağlık, finans ve daha fazlası için ücretsiz online hesaplayıcılar. Kendi hesaplayıcını oluştur, paylaş ve topluluktan hazır araçları kullan."
         />
+        <link rel="canonical" href="https://hesaplayicim.com/" />
       </Helmet>
 
       {/* HERO */}

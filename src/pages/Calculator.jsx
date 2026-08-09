@@ -246,6 +246,10 @@ export default function Calculator() {
           name="description"
           content={calculator.meta_description || calculator.description || ''}
         />
+        <link
+          rel="canonical"
+          href={`https://hesaplayicim.com/araclar/${calculator.id}${calculator.slug ? `-${calculator.slug}` : ''}`}
+        />
       </Helmet>
 
       <div className="calc-header-bar">
