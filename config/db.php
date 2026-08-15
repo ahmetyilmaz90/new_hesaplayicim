@@ -1,4 +1,5 @@
 <?php
+
 $host = 'localhost';
 $dbname = 'icsesler_hesaplayicim';
 $user = 'icsesler_root';

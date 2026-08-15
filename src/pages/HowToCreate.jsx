@@ -9,24 +9,15 @@ function HowToCreate() {
   const steps = [
     {
       no: 1,
-      title: 'Hesap Oluştur veya Giriş Yap',
-      description:
-        'Hesaplayıcı oluşturabilmek için önce ücretsiz bir hesap oluşturman gerekiyor ki hesaplayıcını kaydedebilelim. Zaten üyeysen giriş yapman yeterli.',
-      images: [
-        { src: '/how-to/step1-giris-kayit.webp', alt: 'Giriş Yap ve Kayıt Ol butonları' },
-      ],
-    },
-    {
-      no: 2,
       title: '"Hesaplayıcı Oluştur" Butonuna Tıkla',
       description:
-        'Giriş yaptıktan sonra üst menüden "Hesaplayıcı Oluştur" butonuna tıklayarak oluşturma ekranına geçebilirsin.',
+        'Üst menüden "Hesaplayıcı Oluştur" butonuna tıklayarak oluşturma ekranına geçebilirsin.',
       images: [
         { src: '/how-to/step2-hesaplayici-olustur-tikla.webp', alt: 'Üst menüde Hesaplayıcı Oluştur bağlantısı' },
       ],
     },
     {
-      no: 3,
+      no: 2,
       title: 'Temel Bilgileri Gir',
       description:
         'Hesaplayıcına bir başlık ve bir açıklama yazıp kategorisini seç. Bunlar hesaplayıcının keşfet sayfasında, kaydedilenlerde, hesaplayıcılarımda ve arama sonuçlarında nasıl görüneceğini belirleyen önemli bilgilerdir.',
@@ -35,7 +26,7 @@ function HowToCreate() {
       ],
     },
     {
-      no: 4,
+      no: 3,
       title: 'Alanlarını Ekle',
       description:
         'Kullanıcıların değer gireceği alanları oluştur. 4 farklı alan tipi seçebilirsin: Sayı, Veri Listesi (birden fazla değer), Şıklı Seçim ve Tarih. Daha sonra alanın etiketini ve bu veriyi formülde hangi adla kullanacaksan o adı, yani "Değişken Adı" gir.',
@@ -44,7 +35,7 @@ function HowToCreate() {
       ],
     },
     {
-      no: 5,
+      no: 4,
       title: 'Formülünü Yaz',
       description:
         'Değişkenlerinin üzerine basarak formülde istediğin yere koy. Toplam, ortalama, varyans, standart sapma, en kucuk, en buyuk, eleman sayısı ve medyan gibi hazır fonksiyonları kullanabilir, ayrıca √, xʸ, |x|, ⌊x⌋, ⌈x⌉, n!, π gibi matematiksel işlemlere "Matematiksel ifadeler için tıklayın" panelinden ulaşabilirsin.',
@@ -54,7 +45,7 @@ function HowToCreate() {
       ],
     },
     {
-      no: 6,
+      no: 5,
       title: 'Sonuç Tipini Belirle',
       description:
         'Hesaplama sonucunun nasıl gösterileceğini seç: normal sayı ya da köklü ifade gibi özel gösterim biçimleri arasından seçim yapabilirsin.',
@@ -63,13 +54,12 @@ function HowToCreate() {
       ],
     },
     {
-      no: 7,
+      no: 6,
       title: 'Yayınla ve Paylaş',
       description:
-        'Her şey hazır olduğunda hesaplayıcını yayınla. Artık "Keşfet" sayfasında ve senin "Hesaplayıcılarım" kısmında görünecek.',
+        'Her şey hazır olduğunda hesaplayıcını yayınla. Direkt hesaplayıcının oluştuğu sayfaya yönlendirileceksin ve hesaplayıcın "Keşfet" sayfasında görünecek.',
       images: [
         { src: '/how-to/step7a-yayinlanmis-hali.webp', alt: 'Yayınlanan hesaplayıcının detay sayfası' },
-        { src: '/how-to/step7b-hesaplayicilarim.webp', alt: 'Hesaplayıcılarım sayfası' },
         { src: '/how-to/step7c-kesfet.webp', alt: 'Keşfet sayfasında görünen hesaplayıcı' },
       ],
     },

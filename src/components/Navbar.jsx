@@ -1,12 +1,9 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useAuth } from '../context/useAuth'
 import './navbar.css'
 
 export default function Navbar() {
   const location = useLocation()
-  const navigate = useNavigate()
-  const { user, loading, logout } = useAuth()
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark')
   const [menuOpen, setMenuOpen] = useState(false)
   const [prevPathname, setPrevPathname] = useState(location.pathname)
@@ -106,16 +103,10 @@ export default function Navbar() {
 
   const toggleMenu = () => setMenuOpen(o => !o)
 
-  async function handleLogout() {
-    await logout()
-    navigate('/')
-  }
-
   const links = [
     { to: '/kesfet', label: 'Hesaplayıcıları Keşfet' },
     { to: '/hesaplayici-nasil-olusturulur', label: 'Hesaplayıcı Nasıl Oluşturulur?' },
     { to: '/olustur', label: 'Hesaplayıcı Oluştur' },
-    { to: '/hesaplayicilarim', label: 'Hesaplayıcılarım' },
   ]
 
   return (
@@ -143,20 +134,6 @@ export default function Navbar() {
           <img src={theme === 'dark' ? '/sun.svg' : '/moon.svg'} alt="tema" width={30} height={30} />
         </button>
 
-        {!loading && (
-          user ? (
-            <div className="navbar__user navbar__user--desktop">
-              <span className="navbar__username">{user.username}</span>
-              <button onClick={handleLogout} className="navbar__logout">Çıkış Yap</button>
-            </div>
-          ) : (
-            <div className="navbar__auth navbar__auth--desktop">
-              <Link to="/giris" className="navbar__login">Giriş Yap</Link>
-              <Link to="/kayit" className="navbar__register">Kayıt Ol</Link>
-            </div>
-          )
-        )}
-
         <button
           className={`navbar__hamburger ${menuOpen ? 'is-open' : ''}`}
           onClick={toggleMenu}
@@ -183,22 +160,6 @@ export default function Navbar() {
             </li>
           ))}
         </ul>
-
-        <div className="navbar__dropdown-auth">
-          {!loading && (
-            user ? (
-              <>
-                <span className="navbar__username">{user.username}</span>
-                <button onClick={handleLogout} className="navbar__logout">Çıkış Yap</button>
-              </>
-            ) : (
-              <>
-                <Link to="/giris" className="navbar__login">Giriş Yap</Link>
-                <Link to="/kayit" className="navbar__register">Kayıt Ol</Link>
-              </>
-            )
-          )}
-        </div>
       </div>
     </nav>
   )

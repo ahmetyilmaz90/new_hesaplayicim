@@ -81,7 +81,7 @@ export default function Home() {
         <h2>Kendi Hesaplayıcını<br />Oluştur Ve Paylaş.</h2>
         <p>Formülünü gir, hesaplayıcını oluştur ve ücretsiz kullanmaya başla!</p>
         <div className="home__btn-group">
-          <Link to="/kayit" className="home__btn primary">Ücretsiz başla →</Link>
+          <Link to="/olustur" className="home__btn primary">Ücretsiz başla →</Link>
           <Link to="/kesfet" className="home__btn outline">Keşfet</Link>
         </div>
       </div>

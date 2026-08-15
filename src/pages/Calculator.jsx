@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { useAuth } from "../context/useAuth";
 import { evaluateFormula } from "../utils/formulaSecurity";
 import "./calculator.css";
 
@@ -109,7 +108,6 @@ const FORMULA_FUNCTIONS = {
 export default function Calculator() {
   const { id: rawId } = useParams();
   const id = String(rawId).split("-")[0];
-  const { user } = useAuth();
   const [calculator, setCalculator] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -118,8 +116,7 @@ export default function Calculator() {
   const [calcError, setCalcError] = useState("");
   const [calculated, setCalculated] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [saveLoading, setSaveLoading] = useState(false);
+
 
   useEffect(() => {
     async function fetchCalculator() {
@@ -140,42 +137,6 @@ export default function Calculator() {
     fetchCalculator();
   }, [id]);
 
-  useEffect(() => {
-    if (!user) return;
-
-    async function checkSaved() {
-      try {
-        const res = await fetch(`/api/calculators/check-saved.php?calculator_id=${id}`, {
-          credentials: "include",
-        });
-        const data = await res.json();
-        if (data.success) setSaved(data.saved);
-      } catch {
-        // sessizce geç
-      }
-    }
-    checkSaved();
-  }, [id, user]);
-
-  async function toggleSave() {
-    if (!user) return;
-    setSaveLoading(true);
-    try {
-      const endpoint = saved ? "/api/calculators/unsave.php" : "/api/calculators/save.php";
-      const res = await fetch(endpoint, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ calculator_id: id }),
-      });
-      const data = await res.json();
-      if (data.success) setSaved((s) => !s);
-    } catch {
-      // sessizce geç
-    } finally {
-      setSaveLoading(false);
-    }
-  }
 
   function handleChange(variable, value) {
     setValues((prev) => ({ ...prev, [variable]: value }));
@@ -256,22 +217,7 @@ export default function Calculator() {
         <div className="calc-header-inner">
           <div className="calc-header-row">
             <h1 className="calc-title">{calculator.title}</h1>
-            {user && (
-              <button
-                className={`calc-save-btn${saved ? " saved" : ""}`}
-                onClick={toggleSave}
-                disabled={saveLoading}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2">
-                  <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
-                </svg>
-                {saved ? "Kaydedildi" : "Kaydet"}
-              </button>
-            )}
           </div>
-          {calculator.username && (
-            <p className="calc-creator">Oluşturan: <span className="calc-creator-name">@{calculator.username}</span></p>
-          )}
           {calculator.description && (
             <p className="calc-desc">{calculator.description}</p>
           )}

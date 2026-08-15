@@ -129,9 +129,6 @@ export default function Explore() {
                   )}
                   <div className="calc-card-footer">
                     <span className="calc-card-link">Hesapla →</span>
-                    {calc.username && (
-                      <span className="calc-card-author">@{calc.username}</span>
-                    )}
                   </div>
                 </div>
               ))}

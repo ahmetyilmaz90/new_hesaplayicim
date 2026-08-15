@@ -6,9 +6,8 @@ header('Content-Type: application/json');
 $category = trim($_GET['category'] ?? '');
 $search   = trim($_GET['search'] ?? '');
 
-$sql    = "SELECT c.id, c.title, c.slug, c.description, c.category, c.created_at, u.username
+$sql    = "SELECT c.id, c.title, c.slug, c.description, c.category, c.created_at
            FROM calculators c
-           LEFT JOIN users u ON u.id = c.user_id
            WHERE 1=1";
 $params = [];
 

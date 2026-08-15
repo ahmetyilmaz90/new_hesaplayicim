@@ -24,16 +24,6 @@ export default function Footer() {
             <li><Link to="/kesfet">Hesaplayıcıları Keşfet</Link></li>
             <li><Link to="/hesaplayici-nasil-olusturulur">Hesaplayıcı Nasıl Oluşturulur?</Link></li>
             <li><Link to="/olustur">Hesaplayıcı Oluştur</Link></li>
-            <li><Link to="/hesaplayicilarim">Hesaplayıcılarım</Link></li>
-          </ul>
-        </div>
-
-        {/* HESAP */}
-        <div>
-          <div className="footer__col-title">Hesap</div>
-          <ul className="footer__col-links">
-            <li><Link to="/giris">Giriş Yap</Link></li>
-            <li><Link to="/kayit">Kayıt Ol</Link></li>
           </ul>
         </div>
 

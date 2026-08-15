@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../config/db.php';
 
 header('Content-Type: application/json');
@@ -12,12 +11,7 @@ if (!$id) {
     exit;
 }
 
-$stmt = $pdo->prepare("
-    SELECT c.*, u.username
-    FROM calculators c
-    LEFT JOIN users u ON u.id = c.user_id
-    WHERE c.id = ?
-");
+$stmt = $pdo->prepare("SELECT * FROM calculators WHERE id = ?");
 $stmt->execute([$id]);
 $calc = $stmt->fetch(PDO::FETCH_ASSOC);
 

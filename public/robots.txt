@@ -3,9 +3,6 @@ Allow: /
 
 Disallow: /api/
 Allow: /api/calculators/sitemap.php
-Disallow: /giris
-Disallow: /kayit
 Disallow: /olustur
-Disallow: /hesaplayicilarim
 
 Sitemap: https://hesaplayicim.com/api/calculators/sitemap.php

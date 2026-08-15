@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/FormulaValidator.php';
 
@@ -109,14 +108,13 @@ if (mb_strlen($meta_description, 'UTF-8') > 155) {
 }
 
 $inputs_json = json_encode($inputs, JSON_UNESCAPED_UNICODE);
-$user_id = $_SESSION['user_id'] ?? null;
 
 $stmt = $pdo->prepare("
-    INSERT INTO calculators (user_id, title, meta_title, slug, description, meta_description, category, formula, inputs, result_label, result_type)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO calculators (title, meta_title, slug, description, meta_description, category, formula, inputs, result_label, result_type)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ");
 
-$stmt->execute([$user_id, $title, $meta_title, $slug, $description, $meta_description, $category, $formula, $inputs_json, $result_label, $result_type]);
+$stmt->execute([$title, $meta_title, $slug, $description, $meta_description, $category, $formula, $inputs_json, $result_label, $result_type]);
 $id = $pdo->lastInsertId();
 
 echo json_encode(['success' => true, 'id' => $id, 'slug' => $slug]);
