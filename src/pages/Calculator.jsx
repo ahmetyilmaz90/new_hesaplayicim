@@ -106,8 +106,7 @@ const FORMULA_FUNCTIONS = {
 };
 
 export default function Calculator() {
-  const { id: rawId } = useParams();
-  const id = String(rawId).split("-")[0];
+  const { slug } = useParams();
   const [calculator, setCalculator] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -121,7 +120,7 @@ export default function Calculator() {
   useEffect(() => {
     async function fetchCalculator() {
       try {
-        const res = await fetch(`/api/calculators/get.php?id=${id}`);
+        const res = await fetch(`/api/calculators/get.php?slug=${encodeURIComponent(slug)}`);
         const data = await res.json();
         if (data.success) {
           setCalculator(data.calculator);
@@ -135,7 +134,7 @@ export default function Calculator() {
       }
     }
     fetchCalculator();
-  }, [id]);
+  }, [slug]);
 
 
   function handleChange(variable, value) {
@@ -209,7 +208,7 @@ export default function Calculator() {
         />
         <link
           rel="canonical"
-          href={`https://hesaplayicim.com/araclar/${calculator.id}${calculator.slug ? `-${calculator.slug}` : ''}`}
+          href={`https://hesaplayicim.com/araclar/${calculator.slug}`}
         />
       </Helmet>
 

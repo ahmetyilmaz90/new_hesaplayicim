@@ -5,10 +5,6 @@ import "./explore.css";
 
 const CATEGORIES = ["Matematik", "İstatistik", "Sağlık", "Ticaret", "Geometri", "Fizik", "Zaman", "Özel"];
 
-function calcPath(calc) {
-  return calc.slug ? `${calc.id}-${calc.slug}` : `${calc.id}`;
-}
-
 export default function Explore() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -118,7 +114,7 @@ export default function Explore() {
                 <div
                   key={calc.id}
                   className="calc-card-item"
-                  onClick={() => navigate(`/araclar/${calcPath(calc)}`)}
+                  onClick={() => navigate(`/araclar/${calc.slug}`)}
                 >
                   {calc.category && (
                     <span className="calc-card-badge">{calc.category}</span>

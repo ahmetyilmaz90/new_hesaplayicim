@@ -26,7 +26,7 @@ function AppRoutes() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/olustur" element={<Create />}/>
-          <Route path="/araclar/:id" element={<Calculator />} />
+          <Route path="/araclar/" element={<Calculator />} />
           <Route path="/kesfet" element={<Explore />} />
           <Route path="/hakkimizda" element={<Hakkimizda />} />
           <Route path="/iletisim" element={<Iletisim />} />

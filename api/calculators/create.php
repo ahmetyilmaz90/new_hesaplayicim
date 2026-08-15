@@ -89,7 +89,27 @@ function slugify(string $text): string
     return $text !== '' ? $text : 'hesaplayici';
 }
 
-$slug = slugify($title);
+/**
+ * Slug DB'de zaten varsa sonuna -2, -3... ekleyerek benzersiz hale getirir.
+ */
+function uniqueSlug(PDO $pdo, string $baseSlug): string
+{
+    $slug = $baseSlug;
+    $suffix = 2;
+
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM calculators WHERE slug = ?");
+
+    while (true) {
+        $stmt->execute([$slug]);
+        if ((int) $stmt->fetchColumn() === 0) {
+            return $slug;
+        }
+        $slug = $baseSlug . '-' . $suffix;
+        $suffix++;
+    }
+}
+
+$slug = uniqueSlug($pdo, slugify($title));
 
 // meta_title boşsa başlıktan otomatik üret, 60 karakteri geçerse kırp
 if (!$meta_title) {

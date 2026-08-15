@@ -364,8 +364,7 @@ export default function Create() {
       const data = await res.json();
       if (data.success) {
         setSuccessMsg("Araç oluşturuldu! Yönlendiriliyorsunuz...");
-        const path = data.slug ? `${data.id}-${data.slug}` : `${data.id}`;
-        setTimeout(() => navigate(`/araclar/${path}`), 2000);
+        setTimeout(() => navigate(`/araclar/${data.slug}`), 2000);
       } else {
         setErrors({ submit: data.message || "Bir hata oluştu." });
       }
